@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<!-- saved from url=(0050)file:///C:/Users/haaah/Downloads/ud_web%20(1).html -->
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医療法人社団 聖徳記念総合病院 - 外来診療オンライン予約受付システム</title>
+    <script src="./医療法人社団 聖徳記念総合病院 - 外来診療オンライン予約受付システム.配布用html_files/saved_resource"></script>
+    <style>
+        /* 2000年代初頭の古いテーブルレイアウト・窮屈なサイトを再現するカスタムCSS */
+        body {
+            font-family: "MS PGothic", "メイリオ", sans-serif;
+            background-color: #e8ecef;
+            color: #555555;
+            margin: 0;
+            padding: 0;
+            /* 横スクロールを誘発する固定幅コンテナ（意図的な非レスポンシブ要素） */
+            overflow-x: auto;
+        }
+
+        .legacy-wrapper {
+            width: 960px;
+            margin: 10px auto;
+            background-color: #f4f6f7;
+            border: 2px solid #b0bec5;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* 1. 視覚・コントラストの問題：極めて低いコントラスト */
+        .low-contrast-text {
+            color: #a8b2b8; /* 背景 #f4f6f7 に対してコントラスト比 約1.8:1 */
+        }
+        .low-contrast-green {
+            color: #9be39b; /* 白背景に薄緑 */
+        }
+        .low-contrast-red {
+            color: #e59a9a; /* 必須項目を示すが背景に溶け込む赤 */
+        }
+        .tiny-text {
+            font-size: 10px;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+        }
+
+        /* 2. タイムアウト脅し文句の点滅アニメーション */
+        @keyframes annoying-blink {
+            0%, 49% { opacity: 1; background-color: #ffeb3b; color: #d32f2f; }
+            50%, 100% { opacity: 0.3; background-color: #fff; color: #ff5252; }
+        }
+        .blink-warning {
+            animation: annoying-blink 0.8s infinite;
+        }
+
+        /* 3. 操作性の問題：極小ターゲットサイズ（ラベルと紐づけない） */
+        .tiny-checkbox, .tiny-radio {
+            width: 9px;
+            height: 9px;
+            margin: 0;
+            padding: 0;
+            vertical-align: middle;
+            cursor: pointer;
+        }
+
+        /* カレンダーの色だけで区別する丸（テキスト・アイコンなし） */
+        .status-dot {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        /* P型・D型色覚で区別がつきにくい配色 */
+        .dot-available { background-color: #4caf50; } /* 緑：予約可能 */
+        .dot-few       { background-color: #9e9d24; } /* 黄土/黄緑：残りわずか */
+        .dot-full      { background-color: #d84315; } /* 赤茶：満員 */
+        .dot-selected  { outline: 2px solid #000; transform: scale(1.2); }
+
+        /* ボタンの不自然な配置とサイズ逆転 */
+        .btn-bad-reset {
+            background: linear-gradient(to bottom, #4caf50, #2e7d32);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 12px 32px;
+            border: 2px outset #81c784;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        }
+        .btn-bad-reset:hover {
+            background: #388e3c;
+        }
+
+        .btn-bad-submit {
+            background-color: #e0e0e0;
+            color: #9e9e9e;
+            font-size: 10px;
+            padding: 3px 8px;
+            border: 1px solid #cccccc;
+            cursor: pointer;
+        }
+        .btn-bad-submit:hover {
+            background-color: #d5d5d5;
+        }
+
+        /* 古いテーブル罫線 */
+        .legacy-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .legacy-table th, .legacy-table td {
+            border: 1px solid #cfd8dc;
+            padding: 4px 6px;
+            vertical-align: top;
+        }
+        .legacy-table th {
+            background-color: #eceff1;
+            font-weight: normal;
+            text-align: left;
+            width: 190px;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.inset-0{inset:0px}.z-\[10000\]{z-index:10000}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.ml-1{margin-left:0.25rem}.ml-2{margin-left:0.5rem}.ml-auto{margin-left:auto}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.flex{display:flex}.inline-flex{display:inline-flex}.hidden{display:none}.w-24{width:6rem}.w-40{width:10rem}.w-44{width:11rem}.w-72{width:18rem}.w-8{width:2rem}.w-full{width:100%}.max-w-md{max-width:28rem}.border-collapse{border-collapse:collapse}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dotted{border-style:dotted}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202 / var(--tw-border-opacity, 1))}.border-red-300{--tw-border-opacity:1;border-color:rgb(252 165 165 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-400{--tw-border-opacity:1;border-color:rgb(148 163 184 / var(--tw-border-opacity, 1))}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-slate-100{--tw-gradient-from:#f1f5f9 var(--tw-gradient-from-position);--tw-gradient-to:rgb(241 245 249 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-blue-50{--tw-gradient-to:rgb(239 246 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #eff6ff var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-slate-100{--tw-gradient-to:#f1f5f9 var(--tw-gradient-to-position)}.p-0\.5{padding:0.125rem}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.pb-2{padding-bottom:0.5rem}.pt-1{padding-top:0.25rem}.text-center{text-align:center}.text-right{text-align:right}.font-sans{font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}</style></head>
+<body>
+
+    <!-- 画面上部の流れる文字（古臭さと集中力阻害） -->
+    <div class="bg-slate-200 text-slate-400 text-[10px] py-0.5 border-b border-slate-300 overflow-hidden whitespace-nowrap">
+        <marquee scrollamount="5">
+            【お知らせ】初診の方は紹介状がない場合、選定療養費として別途7,700円（税込）をご負担いただきます。／第2・第4土曜日は休診となります。／駐車場は30分まで無料、以降30分ごとに300円かかります。／院内では携帯電話の電源をお切りください。
+        </marquee>
+    </div>
+
+    <!-- メインの古い病院サイト風コンテナ（固定幅960px） -->
+    <div class="legacy-wrapper">
+        
+        <!-- ヘッダー -->
+        <div class="bg-gradient-to-r from-slate-100 via-blue-50 to-slate-100 p-3 border-b border-slate-300 flex justify-between items-center">
+            <div>
+                <div class="text-[10px] low-contrast-text">地域医療支援病院・救急告示医療機関・日本医療機能評価機構認定病院</div>
+                <h1 class="text-lg font-bold text-slate-600 tracking-tight">医療法人社団 聖徳記念総合病院 外来診療WEB予約受付システム</h1>
+            </div>
+            
+            <!-- 脅しのような短いカウントダウン点滅 -->
+            <div class="p-1 border border-red-300 text-right">
+                <div class="blink-warning px-2 py-1 text-[11px] font-bold">
+                    ※セキュリティ保護のため残り <span id="countdown-timer">02:21</span> で強制終了し最初からやり直しになります！
+                </div>
+            </div>
+        </div>
+
+        <!-- 長文・極小文字・低コントラストの注意事項の壁 -->
+        <div class="p-2 bg-white border-b border-slate-300">
+            <p class="tiny-text low-contrast-text">
+                ■外来予約システムご利用上の注意（必ずお読みください）：本システムは当院の診察券をお持ちの再診患者様および初診患者様向けの仮予約受付フォームです。ご予約完了後、当院医事課スタッフによるカルテ照合および診療枠の確定処理をもって本予約となりますため、送信直後の段階では確定しておりません。なお、当日の救急搬送状況や担当医師の学会出張・急病等により、ご予約いただいた時間帯にお呼びできない場合や、やむを得ず代診医による診察となる場合がございますので予めご了承ください。また、入力内容に不備がある場合（特に電話番号のハイフン抜けや、フリガナの半角文字混入、生年月日の和暦誤り等）はシステムエラーとなり予約が受け付けられません。ブラウザの「戻る」ボタンは絶対に使用しないでください。<span class="low-contrast-red font-bold">※赤字の項目は必須入力項目となっておりますので漏れなくご記入ください。</span>なお、感染症対策のため過去14日以内に37.5度以上の発熱があった方、味覚・嗅覚障害がある方、海外渡航歴がある方は本フォームからは予約できませんので代表電話（03-XXXX-XXXX 平日9:00〜11:30のみ受付）へお電話ください。
+            </p>
+        </div>
+
+        <!-- 予約フォーム本体 -->
+        <form id="hospital-form" onsubmit="handleFormSubmit(event)" class="p-2">
+            
+            <table class="legacy-table tiny-text">
+                <!-- ステップ1：診療科選択 -->
+                <tbody><tr>
+                    <th>
+                        <span class="low-contrast-red">希望診療科（初診・再診）</span>
+                    </th>
+                    <td class="bg-white">
+                        <div class="low-contrast-text mb-1">※該当する診療科を1つ選択してください（複数選択不可）</div>
+                        <select id="department" class="border border-slate-400 text-[11px] bg-slate-50 text-slate-600 p-0.5 w-72">
+                            <option value="">-- 診療科を選択して下さい --</option>
+                            <option value="cardiology">循環器内科（虚血性心疾患・不整脈外来）</option>
+                            <option value="gastro">消化器内視鏡・肝胆膵内科</option>
+                            <option value="ent">耳鼻咽喉・頭頸部外科</option>
+                            <option value="collagen">膠原病・リウマチ・アレルギー内科</option>
+                            <option value="neuro">脳神経外科・脊髄脊椎末梢神経外来</option>
+                            <option value="hematology">血液・腫瘍内科（無菌治療部）</option>
+                            <option value="nephrology">腎臓・高血圧・電解質代謝内科</option>
+                        </select>
+                        <span class="low-contrast-green ml-2">※紹介状をお持ちでない方は選定療養費がかかります</span>
+                    </td>
+                </tr>
+
+                <!-- ステップ2：希望日時（色だけのカレンダー） -->
+                <tr>
+                    <th>
+                        <span class="low-contrast-red">希望診察日時</span><br>
+                        <span class="low-contrast-text">下の丸をクリックして選択</span>
+                    </th>
+                    <td class="bg-white">
+                        <!-- 凡例（色だけ！） -->
+                        <div class="flex items-center gap-4 mb-1.5 p-1 bg-slate-50 border border-slate-200">
+                            <span class="low-contrast-text">【空き状況凡例】</span>
+                            <span class="inline-flex items-center gap-1 low-contrast-text"><span class="status-dot dot-available" style="cursor:default;"></span> 予約可能</span>
+                            <span class="inline-flex items-center gap-1 low-contrast-text"><span class="status-dot dot-few" style="cursor:default;"></span> 残りわずか</span>
+                            <span class="inline-flex items-center gap-1 low-contrast-text"><span class="status-dot dot-full" style="cursor:default;"></span> 満員（選択不可）</span>
+                            <span id="selected-slot-display" class="ml-auto font-bold text-slate-600">選択中：未選択</span>
+                        </div>
+
+                        <!-- 窮屈なカレンダーテーブル -->
+                        <table class="w-full border-collapse text-center tiny-text">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-500">
+                                    <th class="border border-slate-300 p-0.5 text-center w-24">時間帯</th>
+                                    <th class="border border-slate-300 p-0.5 text-center">12/9(水)</th>
+                                    <th class="border border-slate-300 p-0.5 text-center">12/10(木)</th>
+                                    <th class="border border-slate-300 p-0.5 text-center">12/11(金)</th>
+                                    <th class="border border-slate-300 p-0.5 text-center text-blue-400">12/12(土)</th>
+                                    <th class="border border-slate-300 p-0.5 text-center">12/14(月)</th>
+                                    <th class="border border-slate-300 p-0.5 text-center">12/15(火)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="calendar-body"><tr><td class="border border-slate-300 p-0.5 bg-slate-50 low-contrast-text">08:30〜09:00</td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-full"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-few"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-available"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-full"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-few"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-available"></span></td></tr><tr><td class="border border-slate-300 p-0.5 bg-slate-50 low-contrast-text">09:00〜09:30</td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-full"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-full"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-few"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-few"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-available"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-available"></span></td></tr><tr><td class="border border-slate-300 p-0.5 bg-slate-50 low-contrast-text">09:30〜10:00</td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-few"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-available"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-available"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-full"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-full"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-few"></span></td></tr><tr><td class="border border-slate-300 p-0.5 bg-slate-50 low-contrast-text">10:00〜10:30</td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-available"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-few"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-full"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-full"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-few"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-available"></span></td></tr><tr><td class="border border-slate-300 p-0.5 bg-slate-50 low-contrast-text">14:00〜14:30</td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-few"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-available"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-few"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-full"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-available"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-few"></span></td></tr><tr><td class="border border-slate-300 p-0.5 bg-slate-50 low-contrast-text">14:30〜15:00</td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-available"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-available"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-full"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-full"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-few"></span></td><td class="border border-slate-300 p-0.5 text-center"><span class="status-dot dot-available"></span></td></tr></tbody>
+                        </table>
+                    </td>
+                </tr>
+
+                <!-- ステップ3：患者氏名・フリガナ（厳格すぎるバリデーション） -->
+                <tr>
+                    <th>
+                        <span class="low-contrast-red">患者氏名（漢字）</span><br>
+                        <span class="low-contrast-red">患者氏名（フリガナ）</span>
+                    </th>
+                    <td class="bg-white">
+                        <div class="mb-1">
+                            漢字：<input type="text" id="patient-name" class="border border-slate-400 px-1 py-0.5 text-[11px] w-44" placeholder="山田太郎">
+                            <span class="low-contrast-text ml-1">※姓と名の間は全角スペースを1つ入れてください</span>
+                        </div>
+                        <div>
+                            カナ：<input type="text" id="patient-kana" oninput="checkStrictKana(this)" class="border border-slate-400 px-1 py-0.5 text-[11px] w-44" placeholder="ヤマダタロウ">
+                            <span class="low-contrast-text ml-1">※全角カタカナのみ（ひらがな・半角・スペース不可。違反時は自動消去されます）</span>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- ステップ4：生年月日（順番バラバラの和暦＆西暦混在） -->
+                <tr>
+                    <th>
+                        <span class="low-contrast-red">生年月日</span>
+                    </th>
+                    <td class="bg-white">
+                        <select id="birth-era" class="border border-slate-400 text-[11px] p-0.5">
+                            <option value="">元号</option>
+                            <option value="H">平成</option>
+                            <option value="S">昭和</option>
+                            <option value="R">令和</option>
+                            <option value="T">大正</option>
+                        </select>
+                        <select id="birth-year" class="border border-slate-400 text-[11px] p-0.5">
+                            <option value="">年</option>
+                            <option value="1">1年 (1989/2019)</option>
+                            <option value="1980">1980 (昭和55)</option>
+                            <option value="30">30年</option>
+                            <option value="50">50年</option>
+                            <option value="1995">1995 (平成7)</option>
+                            <option value="2">2年</option>
+                            <option value="45">45年</option>
+                            <option value="60">60年</option>
+                            <option value="2000">2000 (平成12)</option>
+                        </select> 年
+                        <input type="text" id="birth-month" class="border border-slate-400 text-[11px] w-8 px-1" maxlength="2"> 月
+                        <input type="text" id="birth-day" class="border border-slate-400 text-[11px] w-8 px-1" maxlength="2"> 日
+                        <span class="low-contrast-text ml-1">※半角数字2桁（例: 05）で入力</span>
+                    </td>
+                </tr>
+
+                <!-- ステップ5：電話番号（ハイフン必須だが書いていない） -->
+                <tr>
+                    <th>
+                        <span class="low-contrast-red">日中の連絡先電話番号</span>
+                    </th>
+                    <td class="bg-white">
+                        <input type="text" id="phone-number" class="border border-slate-400 px-1 py-0.5 text-[11px] w-40">
+                        <span class="low-contrast-text ml-1">※携帯番号可</span>
+                    </td>
+                </tr>
+
+                <!-- ステップ6：極小チェックボックス・ラジオボタン（ラベル未紐付け） -->
+                <tr>
+                    <th>
+                        <span class="low-contrast-red">問診・同意事項</span>
+                    </th>
+                    <td class="bg-white space-y-1">
+                        <div>
+                            <span class="text-slate-600">初診・再診区分：</span>
+                            <!-- labelタグを使わずspanにしているため、丸を直接クリックしないと反応しない -->
+                            <input type="radio" name="visit_type" value="first" class="tiny-radio"> <span class="low-contrast-text">初診（紹介状あり）</span>
+                            <input type="radio" name="visit_type" value="first_no_ref" class="tiny-radio ml-2"> <span class="low-contrast-text">初診（紹介状なし）</span>
+                            <input type="radio" name="visit_type" value="revisit" class="tiny-radio ml-2"> <span class="low-contrast-text">再診（診察券番号必須）</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-600">該当症状（複数可）：</span>
+                            <input type="checkbox" class="tiny-checkbox"> <span class="low-contrast-text">発熱</span>
+                            <input type="checkbox" class="tiny-checkbox ml-1"> <span class="low-contrast-text">咳嗽</span>
+                            <input type="checkbox" class="tiny-checkbox ml-1"> <span class="low-contrast-text">倦怠感</span>
+                            <input type="checkbox" class="tiny-checkbox ml-1"> <span class="low-contrast-text">嘔気</span>
+                            <input type="checkbox" class="tiny-checkbox ml-1"> <span class="low-contrast-text">眩暈</span>
+                            <input type="checkbox" class="tiny-checkbox ml-1"> <span class="low-contrast-text">浮腫</span>
+                            <input type="checkbox" class="tiny-checkbox ml-1"> <span class="low-contrast-text">掻痒感</span>
+                        </div>
+                        <div class="pt-1 border-t border-dotted border-slate-300">
+                            <input type="checkbox" id="agree-check" class="tiny-checkbox">
+                            <span class="low-contrast-red">上記注意事項および個人情報の取り扱いに関する規定（第1条〜第48条）にすべて同意します。</span>
+                        </div>
+                    </td>
+                </tr>
+            </tbody></table>
+
+            <!-- エラーメッセージ表示領域（わざと分かりにくい場所と文字色） -->
+            <div id="error-box" class="hidden mt-2 p-1.5 bg-red-50 border border-red-200 tiny-text low-contrast-red"></div>
+
+            <!-- ステップ7：ボタン配置とデザインの逆転 -->
+            <div class="mt-4 p-3 bg-slate-100 border border-slate-300 flex items-center justify-center gap-3">
+                <!-- 大きくて目立つ緑色のリセットボタン -->
+                <button type="button" onclick="handleBadReset()" class="btn-bad-reset">
+                    入力内容をリセット（全消去）
+                </button>
+
+                <!-- 小さくて薄いグレーの送信ボタン -->
+                <button type="submit" class="btn-bad-submit">
+                    上記の内容で予約を送信する
+                </button>
+            </div>
+        </form>
+
+        <!-- フッター -->
+        <div class="bg-slate-200 p-2 text-center tiny-text low-contrast-text border-t border-slate-300">
+            Copyright (C) 2003-2026 Shotoku Memorial General Hospital. All Rights Reserved. 推奨ブラウザ：Internet Explorer 6.0以上 解像度 1024×768px
+        </div>
+    </div>
+
+    <!-- 画面内メッセージモーダル（alert()の代わりに使用） -->
+    <div id="custom-modal" class="hidden fixed inset-0 bg-black/50 z-[10000] flex items-center justify-center p-4">
+        <div class="bg-white border-2 border-slate-400 p-4 max-w-md w-full shadow-xl font-sans">
+            <div id="modal-title" class="font-bold text-sm text-slate-800 border-b pb-2 mb-2">システムメッセージ</div>
+            <div id="modal-body" class="text-xs text-slate-600 leading-relaxed mb-4"></div>
+            <div class="text-right">
+                <button type="button" onclick="closeModal()" class="bg-slate-700 text-white text-xs px-4 py-1.5 rounded hover:bg-slate-800">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. カレンダーデータの生成（色だけで区別する丸ボタン）
+        const timeSlots = [
+            { time: "08:30〜09:00", statuses: ["full", "few", "available", "full", "few", "available"] },
+            { time: "09:00〜09:30", statuses: ["full", "full", "few", "few", "available", "available"] },
+            { time: "09:30〜10:00", statuses: ["few", "available", "available", "full", "full", "few"] },
+            { time: "10:00〜10:30", statuses: ["available", "few", "full", "full", "few", "available"] },
+            { time: "14:00〜14:30", statuses: ["few", "available", "few", "full", "available", "few"] },
+            { time: "14:30〜15:00", statuses: ["available", "available", "full", "full", "few", "available"] }
+        ];
+        const dates = ["12/9(水)", "12/10(木)", "12/11(金)", "12/12(土)", "12/14(月)", "12/15(火)"];
+        let selectedSlotText = "";
+
+        function renderCalendar() {
+            const tbody = document.getElementById("calendar-body");
+            tbody.innerHTML = "";
+            timeSlots.forEach((row, rIdx) => {
+                const tr = document.createElement("tr");
+                const tdTime = document.createElement("td");
+                tdTime.className = "border border-slate-300 p-0.5 bg-slate-50 low-contrast-text";
+                tdTime.textContent = row.time;
+                tr.appendChild(tdTime);
+
+                row.statuses.forEach((status, cIdx) => {
+                    const td = document.createElement("td");
+                    td.className = "border border-slate-300 p-0.5 text-center";
+                    const dot = document.createElement("span");
+                    dot.className = `status-dot dot-${status}`;
+                    dot.onclick = () => selectSlot(dot, dates[cIdx], row.time, status);
+                    td.appendChild(dot);
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+        }
+
+        function selectSlot(element, date, time, status) {
+            if (status === "full") {
+                showModal("予約不可エラー", "選択された枠は満員のため選択できません。");
+                return;
+            }
+            document.querySelectorAll("#calendar-body .status-dot").forEach(d => d.classList.remove("dot-selected"));
+            element.classList.add("dot-selected");
+            selectedSlotText = `${date} ${time}`;
+            document.getElementById("selected-slot-display").textContent = `選択中：${selectedSlotText}`;
+        }
+
+        // 2. カウントダウンタイマー（焦らせる演出）
+        let remainingSeconds = 179;
+        setInterval(() => {
+            if (remainingSeconds <= 0) {
+                remainingSeconds = 179;
+                showModal("セッションタイムアウト", "3分が経過したため、セキュリティ保護によりセッションが切れました。最初からやり直してください。");
+            }
+            const m = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+            const s = String(remainingSeconds % 60).padStart(2, "0");
+            document.getElementById("countdown-timer").textContent = `${m}:${s}`;
+            remainingSeconds--;
+        }, 1000);
+
+        // 3. 厳格すぎる全角カタカナチェック（違反すると全消去）
+        function checkStrictKana(input) {
+            const val = input.value;
+            if (val !== "" && !/^[ァ-ヶー]+$/.test(val)) {
+                input.value = "";
+                showModal("入力エラー（コード: E-402）", "フリガナ欄に全角カタカナ以外の文字（ひらがな、半角文字、スペース、記号等）が検出されたため、セキュリティ規定により入力内容を消去しました。");
+            }
+        }
+
+        // 4. 確認ダイアログなしで即座に全消去するリセットボタン
+        function handleBadReset() {
+            document.getElementById("hospital-form").reset();
+            selectedSlotText = "";
+            document.getElementById("selected-slot-display").textContent = "選択中：未選択";
+            document.querySelectorAll("#calendar-body .status-dot").forEach(d => d.classList.remove("dot-selected"));
+            document.getElementById("error-box").classList.add("hidden");
+            showModal("リセット完了", "入力内容をすべて消去しました。");
+        }
+
+        // 5. 不親切なバリデーション付きフォーム送信
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const errors = [];
+            const dept = document.getElementById("department").value;
+            const name = document.getElementById("patient-name").value;
+            const kana = document.getElementById("patient-kana").value;
+            const era = document.getElementById("birth-era").value;
+            const year = document.getElementById("birth-year").value;
+            const phone = document.getElementById("phone-number").value;
+            const agree = document.getElementById("agree-check").checked;
+
+            if (!dept) errors.push("ERR_01: 診療科未選択");
+            if (!selectedSlotText) errors.push("ERR_02: 診察枠未指定");
+            if (!name || !name.includes("　")) errors.push("ERR_03: 氏名フォーマット不正（全角スペース区切り必須）");
+            if (!kana) errors.push("ERR_04: カナ未入力");
+            if (!era || !year) errors.push("ERR_05: 生年月日不備");
+            if (!/^\d{2,4}-\d{2,4}-\d{4}$/.test(phone)) {
+                errors.push("ERR_06: 電話番号書式違反（市外局番から半角ハイフン「-」を含めて入力してください）");
+            }
+            if (!agree) errors.push("ERR_07: 規定同意チェック未済");
+
+            const errorBox = document.getElementById("error-box");
+            if (errors.length > 0) {
+                errorBox.innerHTML = "<strong>【送信エラー】以下の不備があるため処理できません：</strong><br>" + errors.join(" ／ ");
+                errorBox.classList.remove("hidden");
+            } else {
+                errorBox.classList.add("hidden");
+                showModal("仮予約受付完了", `仮予約を受け付けました。<br><br>診療科：${dept}<br>日時：${selectedSlotText}<br>氏名：${name}`);
+            }
+        }
+
+        // モーダル制御
+        function showModal(title, bodyHtml) {
+            document.getElementById("modal-title").textContent = title;
+            document.getElementById("modal-body").innerHTML = bodyHtml;
+            document.getElementById("custom-modal").classList.remove("hidden");
+        }
+        function closeModal() {
+            document.getElementById("custom-modal").classList.add("hidden");
+        }
+
+        // 初期化
+        window.onload = function() {
+            renderCalendar();
+        };
+    </script>
+
+</body></html>
